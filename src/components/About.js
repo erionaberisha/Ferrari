@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 const photos = [
   { id: 1, src: '/images/1934.jpg', description: 'Three Scuderia Ferrari cars in 1934' },
@@ -14,36 +14,67 @@ const photos = [
 ];
 
 const AboutWrapper = styled.div`
-  padding: 80px;
+  padding: 40px 20px;
   text-align: center;
-  background-color: black;
-  color:#ffffff;
+  background-color: #000000;
+  color: #ffffff;
+  font-family: 'Helvetica Neue', sans-serif;
+`;
+
+const Heading = styled.h2`
+  font-size: 2em;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: white;
+`;
+
+const Subheading = styled.p`
+  font-size: 1.2em;
+  font-style: italic;
+  margin-bottom: 20px;
+`;
+
+const Description = styled.p`
+  font-size: 1em;
+  line-height: 1.5;
+  max-width: 800px;
+  margin: 0 auto 30px auto;
+`;
+
+const fadeIn = keyframes`
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 `;
 
 const PhotoContainer = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 400px;
   position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
   overflow: hidden;
-  border-radius: 25px;
-
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
 `;
 
 const PhotoImage = styled.img`
-  width: 50%;
+  width: 100%;
   height: auto;
-  object-fit: contain;
-  transition: transform 0.9s ease;
+  animation: ${fadeIn} 0.9s ease;
 `;
 
 const PhotoDescription = styled.p`
-  font-style: italic;
-  width: 50%;
-  padding-left: 20px;
-  text-align: left;
-  color:#ffffff;
+  position: absolute;
+  bottom: 10px;
+  left: 20px;
+  font-size: 0.9em;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px;
+  border-radius: 5px;
 `;
 
 const ButtonContainer = styled.div`
@@ -51,54 +82,45 @@ const ButtonContainer = styled.div`
 `;
 
 const Button = styled.button`
-  padding: 10px 20px;
+  padding: 8px 16px;
   margin: 10px;
-  background-color: red;
+  background-color: #e31b23;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 25px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: transform 0.2s, background-color 0.3s ease;
 
   &:hover {
-    background-color: darkred;
+    background-color: #b01619;
+    transform: scale(1.05);
   }
 `;
 
 const About = () => {
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
-  const [slideDirection, setSlideDirection] = useState('next');
 
   const handlePrevious = () => {
-    setSlideDirection('prev');
-    setTimeout(() => {
-      setCurrentPhotoIndex((prevIndex) => (prevIndex > 0 ? prevIndex - 1 : photos.length - 1));
-      setSlideDirection('next');
-    }, 900);
+    setCurrentPhotoIndex((prevIndex) => (prevIndex > 0 ? prevIndex - 1 : photos.length - 1));
   };
 
   const handleNext = () => {
-    setSlideDirection('next');
-    setTimeout(() => {
-      setCurrentPhotoIndex((prevIndex) => (prevIndex < photos.length - 1 ? prevIndex + 1 : 0));
-      setSlideDirection('prev');
-    }, 900);
+    setCurrentPhotoIndex((prevIndex) => (prevIndex < photos.length - 1 ? prevIndex + 1 : 0));
   };
 
   return (
     <AboutWrapper>
-      <h2><b>About Ferrari</b></h2>
-      <p><span><i> Our History: Celebrating Passion and Excellence</i></span></p>
-      <p>
+      <Heading>About Ferrari</Heading>
+      <Subheading>Our History: Celebrating Passion and Excellence</Subheading>
+      <Description>
         Founded by Enzo Ferrari in 1929, Scuderia Ferrari initially served as a racing team under Alfa Romeo. By 1947, Ferrari emerged as an independent automobile manufacturer with the launch of the iconic Ferrari 125 S.
         In recent years, Ferrari has embraced hybrid technology and sustainability with models like the LaFerrari and SF90 Stradale. These cars blend performance with eco-consciousness, showcasing Ferrari's continued pursuit of excellence in automotive engineering.
         Ferrari's journey is not just about cars; it's a celebration of passion, craftsmanship, and Italian heritage. With a legacy rooted in racing success, innovation, and timeless design, Ferrari remains an enduring symbol of automotive excellence and luxury.
-      </p>
+      </Description>
       <PhotoContainer>
         <PhotoImage
           src={photos[currentPhotoIndex].src}
           alt={`Photo ${currentPhotoIndex + 1}`}
-          className={`${slideDirection === 'next' ? 'slide-left' : 'slide-right'}`}
         />
         <PhotoDescription>{photos[currentPhotoIndex].description}</PhotoDescription>
       </PhotoContainer>
@@ -106,7 +128,7 @@ const About = () => {
         <Button onClick={handlePrevious}>Prev</Button>
         <Button onClick={handleNext}>Next</Button>
       </ButtonContainer>
-      <b>Join us as we continue to drive forward with a relentless pursuit of perfection and a commitment to delivering unparalleled driving experiences.</b>
+      <p><strong>Join us as we continue to drive forward with a relentless pursuit of perfection and a commitment to delivering unparalleled driving experiences.</strong></p>
     </AboutWrapper>
   );
 };
